@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101326">
+  <title>Events | Hello, World!</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101326; color: #f7f5ff; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 7rem 1rem 3rem; background: radial-gradient(ellipse at 15% 20%,rgba(118,87,255,.26),transparent 38%),radial-gradient(ellipse at 85% 80%,rgba(0,220,190,.16),transparent 38%),#101326; }
+    body::before, body::after { content: ""; position: fixed; z-index: -1; width: 22rem; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; pointer-events: none; }
+    body::before { top: -12rem; right: -8rem; box-shadow: 0 0 0 3rem rgba(255,255,255,.02),0 0 0 6rem rgba(255,255,255,.015); }
+    body::after { bottom: -17rem; left: -10rem; width: 30rem; box-shadow: 0 0 0 3rem rgba(255,255,255,.02); }
+    .site-nav { position: fixed; z-index: 2; top: 1.25rem; right: 1.5rem; display: flex; gap: .5rem; }
+    .site-nav a, .page-link { color: #f7f5ff; text-decoration: none; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .7rem 1rem; background: rgba(255,255,255,.07); transition: background .2s ease,transform .2s ease; }
+    .site-nav a:hover, .page-link:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+    a:focus-visible { outline: 3px solid #83e7e2; outline-offset: 3px; }
+    main { width: min(900px,100%); margin: 0 auto; animation: rise-in .8s cubic-bezier(.2,.8,.2,1) both; }
+    header { max-width: 650px; margin: 0 auto 2.5rem; text-align: center; }
+    .spark { display: inline-grid; place-items: center; width: 3.5rem; aspect-ratio: 1; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,.22); border-radius: 1.1rem; background: linear-gradient(135deg,#a98cff,#63e8dc); color: #14152a; font-size: 1.6rem; box-shadow: 0 10px 35px rgba(116,119,255,.35); }
+    .eyebrow { margin: 0 0 .8rem; color: #a9f4e9; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.8rem,8vw,5.5rem); line-height: 1; letter-spacing: -.07em; }
+    h1 span { color: transparent; background: linear-gradient(100deg,#bdaaff 10%,#83e7e2 90%); background-clip: text; -webkit-background-clip: text; }
+    .intro { margin: 1rem 0 0; color: #c2c3d4; font-size: 1.08rem; line-height: 1.7; }
+    .event-list { display: grid; gap: 1rem; }
+    article { display: grid; grid-template-columns: 4.5rem 1fr auto; align-items: center; gap: 1.25rem; padding: 1.4rem; border: 1px solid rgba(255,255,255,.14); border-radius: 1.5rem; background: linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035)); box-shadow: 0 20px 55px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.1); backdrop-filter: blur(18px); }
+    .event-icon { display: grid; place-items: center; width: 4.25rem; aspect-ratio: 1; border-radius: 1.25rem; background: linear-gradient(135deg,rgba(189,170,255,.24),rgba(99,232,220,.16)); color: #a9f4e9; font-size: 1.5rem; }
+    .event-label { margin: 0 0 .4rem; color: #a9f4e9; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.03em; }
+    article p.description { margin: .45rem 0 0; color: #c2c3d4; line-height: 1.6; }
+    .status { padding: .5rem .75rem; border: 1px solid rgba(169,244,233,.25); border-radius: 999px; color: #a9f4e9; font-size: .78rem; white-space: nowrap; }
+    .page-links { display: flex; justify-content: center; gap: .75rem; margin-top: 2rem; flex-wrap: wrap; }
+    .page-link { background: linear-gradient(100deg,rgba(189,170,255,.18),rgba(99,232,220,.12)); }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media(max-width:650px) { article { grid-template-columns: 3.5rem 1fr; gap: 1rem; } .event-icon { width: 3.5rem; border-radius: 1rem; } .status { grid-column: 2; justify-self: start; } }
+    @media(max-width:500px) { body { padding-top: 6rem; } .site-nav { top: .75rem; right: .75rem; } .site-nav a { padding: .55rem .65rem; font-size: .82rem; } article { padding: 1rem; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation"><a href="HelloWorld.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="gallery.html">Gallery</a></nav>
+  <main>
+    <header>
+      <div class="spark" aria-hidden="true">✦</div>
+      <p class="eyebrow">Make something together</p>
+      <h1>Upcoming <span>events.</span></h1>
+      <p class="intro">Good ideas grow when people get together. We’re putting together a few ways to meet, make, and share.</p>
+    </header>
+    <section class="event-list" aria-label="Upcoming events">
+      <article>
+        <div class="event-icon" aria-hidden="true">✧</div>
+        <div><p class="event-label">Community meetup</p><h2>Ideas & introductions</h2><p class="description">A relaxed gathering to meet curious people, swap ideas, and find inspiration in what everyone is making.</p></div>
+        <span class="status">Details coming soon</span>
+      </article>
+      <article>
+        <div class="event-icon" aria-hidden="true">◈</div>
+        <div><p class="event-label">Creative session</p><h2>Make a little something</h2><p class="description">An open session for trying a new idea, sharing works in progress, and learning from one another.</p></div>
+        <span class="status">Details coming soon</span>
+      </article>
+    </section>
+    <div class="page-links"><a class="page-link" href="HelloWorld.html">Back home</a><a class="page-link" href="gallery.html">Visit the gallery</a><a class="page-link" href="contact.html">Ask us a question</a></div>
+  </main>
+</body>
+</html>
