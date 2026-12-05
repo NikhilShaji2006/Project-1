@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101326">
+  <title>Gallery | Hello, World!</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101326; color: #f7f5ff; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 7rem 1rem 3rem; background: radial-gradient(ellipse at 15% 20%, rgba(118,87,255,.26), transparent 38%), radial-gradient(ellipse at 85% 80%, rgba(0,220,190,.16), transparent 38%), #101326; }
+    body::before, body::after { content: ""; position: fixed; z-index: -1; width: 22rem; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; pointer-events: none; }
+    body::before { top: -12rem; right: -8rem; box-shadow: 0 0 0 3rem rgba(255,255,255,.02), 0 0 0 6rem rgba(255,255,255,.015); }
+    body::after { bottom: -17rem; left: -10rem; width: 30rem; box-shadow: 0 0 0 3rem rgba(255,255,255,.02); }
+    .site-nav { position: fixed; z-index: 2; top: 1.25rem; right: 1.5rem; display: flex; gap: .5rem; }
+    .site-nav a, .page-link { color: #f7f5ff; text-decoration: none; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .7rem 1rem; background: rgba(255,255,255,.07); transition: background .2s ease, transform .2s ease; }
+    .site-nav a:hover, .page-link:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+    a:focus-visible { outline: 3px solid #83e7e2; outline-offset: 3px; }
+    main { position: relative; width: min(1100px, 100%); margin: 0 auto; animation: rise-in .8s cubic-bezier(.2,.8,.2,1) both; }
+    header { max-width: 650px; margin: 0 auto 2.5rem; text-align: center; }
+    .spark { display: inline-grid; place-items: center; width: 3.5rem; aspect-ratio: 1; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,.22); border-radius: 1.1rem; background: linear-gradient(135deg,#a98cff,#63e8dc); color: #14152a; font-size: 1.6rem; box-shadow: 0 10px 35px rgba(116,119,255,.35); }
+    .eyebrow { margin: 0 0 .8rem; color: #a9f4e9; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1; letter-spacing: -.07em; }
+    h1 span { color: transparent; background: linear-gradient(100deg,#bdaaff 10%,#83e7e2 90%); background-clip: text; -webkit-background-clip: text; }
+    .intro { margin: 1rem 0 0; color: #c2c3d4; font-size: 1.08rem; line-height: 1.7; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    figure { margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 1.5rem; background: linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035)); box-shadow: 0 20px 55px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.1); backdrop-filter: blur(18px); }
+    .art { position: relative; display: grid; place-items: center; min-height: 230px; overflow: hidden; }
+    .art::before, .art::after { content: ""; position: absolute; border-radius: 50%; }
+    .art-one { background: radial-gradient(circle at 30% 35%,rgba(189,170,255,.48),transparent 32%), linear-gradient(135deg,#29244d,#172b3c); }
+    .art-one::before { width: 130px; height: 130px; border: 1px solid rgba(255,255,255,.6); box-shadow: 0 0 0 18px rgba(255,255,255,.04), 0 0 55px rgba(151,129,255,.45); }
+    .art-one::after { width: 12px; height: 12px; background: #a9f4e9; box-shadow: 65px -45px 0 #bdaaff, -75px 50px 0 rgba(255,255,255,.8), 40px 70px 0 rgba(99,232,220,.8); }
+    .art-two { background: radial-gradient(ellipse at 70% 30%,rgba(99,232,220,.38),transparent 35%), linear-gradient(145deg,#142c39,#27234b); }
+    .art-two::before { width: 145px; height: 145px; background: linear-gradient(140deg,rgba(189,170,255,.9),rgba(99,232,220,.55)); clip-path: polygon(50% 0,100% 100%,0 100%); filter: drop-shadow(0 15px 28px rgba(99,232,220,.25)); }
+    .art-two::after { width: 100px; height: 100px; background: #1b203c; clip-path: polygon(50% 0,100% 100%,0 100%); transform: translateY(14px); }
+    .art-three { background: radial-gradient(ellipse at 50% 100%,rgba(118,87,255,.5),transparent 42%), linear-gradient(135deg,#30234b,#132a38); }
+    .art-three::before { width: 170px; height: 170px; border: 1px solid rgba(255,255,255,.55); box-shadow: inset 0 0 0 16px rgba(255,255,255,.04), inset 0 0 0 34px rgba(255,255,255,.04), 0 0 40px rgba(99,232,220,.18); }
+    .art-three::after { width: 55px; height: 55px; background: linear-gradient(135deg,#bdaaff,#63e8dc); box-shadow: 0 0 35px rgba(99,232,220,.4); }
+    figcaption { padding: 1.1rem 1.25rem 1.3rem; }
+    figcaption h2 { margin: 0; font-size: 1.05rem; letter-spacing: -.02em; }
+    figcaption p { margin: .45rem 0 0; color: #bfc1d1; font-size: .92rem; line-height: 1.6; }
+    .page-links { display: flex; justify-content: center; gap: .75rem; margin-top: 2rem; flex-wrap: wrap; }
+    .page-link { background: linear-gradient(100deg,rgba(189,170,255,.18),rgba(99,232,220,.12)); }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (max-width: 720px) { .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 500px) { body { padding-top: 6rem; } .gallery { grid-template-columns: 1fr; } .art { min-height: 200px; } .site-nav { top: .75rem; right: .75rem; } .site-nav a { padding: .55rem .75rem; font-size: .86rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation"><a href="HelloWorld.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <main>
+    <header>
+      <div class="spark" aria-hidden="true">✦</div>
+      <p class="eyebrow">A few things we love</p>
+      <h1>Little <span>discoveries.</span></h1>
+      <p class="intro">A collection of shapes, colors, and ideas inspired by the joy of making something new.</p>
+    </header>
+    <section class="gallery" aria-label="Gallery">
+      <figure><div class="art art-one" role="img" aria-label="Glowing rings and stars in violet and teal"></div><figcaption><h2>First light</h2><p>Every new idea starts with a small spark.</p></figcaption></figure>
+      <figure><div class="art art-two" role="img" aria-label="Layered geometric triangle in violet and teal"></div><figcaption><h2>New angles</h2><p>A familiar shape can open up a different view.</p></figcaption></figure>
+      <figure><div class="art art-three" role="img" aria-label="Concentric glowing circles surrounding a bright center"></div><figcaption><h2>In motion</h2><p>Small details come together to make a bigger picture.</p></figcaption></figure>
+    </section>
+    <div class="page-links"><a class="page-link" href="HelloWorld.html">Back home</a><a class="page-link" href="about.html">About us</a><a class="page-link" href="contact.html">Get in touch</a></div>
+  </main>
+</body>
+</html>
