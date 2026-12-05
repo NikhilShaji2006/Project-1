@@ -20,7 +20,7 @@
       margin: 0;
       display: grid;
       place-items: center;
-      overflow: hidden;
+      overflow-x: hidden;
       background:
         radial-gradient(ellipse at 15% 20%, rgba(118, 87, 255, .26), transparent 38%),
         radial-gradient(ellipse at 85% 80%, rgba(0, 220, 190, .16), transparent 38%),
@@ -107,6 +107,38 @@
       background: linear-gradient(90deg, #b99aff, #63e8dc);
     }
 
+    .site-nav {
+      position: fixed;
+      z-index: 2;
+      top: 1.25rem;
+      right: 1.5rem;
+      display: flex;
+      gap: .5rem;
+    }
+
+    .site-nav a, .page-link {
+      color: #f7f5ff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: .7rem 1rem;
+      background: rgba(255,255,255,.07);
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .site-nav a:hover, .page-link:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+
+    .page-links { display: flex; justify-content: center; gap: .75rem; margin-top: 1.75rem; flex-wrap: wrap; }
+
+    .page-link { background: linear-gradient(100deg, rgba(189,170,255,.18), rgba(99,232,220,.12)); }
+
+    a:focus-visible { outline: 3px solid #83e7e2; outline-offset: 3px; }
+
+    @media (max-width: 480px) {
+      .site-nav { top: .75rem; right: .75rem; }
+      .site-nav a { padding: .55rem .8rem; font-size: .9rem; }
+    }
+
     @keyframes rise-in {
       from { opacity: 0; transform: translateY(18px) scale(.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -118,12 +150,20 @@
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
   <main>
     <div class="spark" aria-hidden="true">✦</div>
     <p class="eyebrow">A little beginning</p>
     <h1>Hello,<span>World!</span></h1>
     <p class="subtitle">Every great idea starts somewhere. Here’s to the first line, the next big thing, and everything in between.</p>
     <div class="rule" aria-hidden="true"></div>
+    <div class="page-links">
+      <a class="page-link" href="about.html">Get to know us</a>
+      <a class="page-link" href="contact.html">Get in touch</a>
+    </div>
   </main>
 </body>
 </html>
